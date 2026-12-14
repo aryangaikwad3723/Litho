@@ -1,0 +1,4 @@
+interface:
+  display_name: "Litho"
+  short_description: "D&AD & TDC-level key-art direction, typography, copy, and print-ready poster production"
+  default_prompt: "Use $litho to audit the input image or brief, deduce an earned visual-verbal concept, run the hostile jury overwrite gate, and output both the final print spec and a rendered HTML/SVG/PDF poster."

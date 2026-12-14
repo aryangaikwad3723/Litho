@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEGATIVE MASS — Swiss International Litho Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --poster-w: 1800px;
+      --poster-h: 2400px;
+      --pad-x: 112px;
+      --pad-y: 116px;
+
+      /* Uncoated Swiss Cotton Stock + Two-Ink Press Palette */
+      --paper: #ebe4d5;
+      --ink-black: #131312;
+      --ink-red: #cf3322;
+      --ink-muted: #58544c;
+
+      --font-sans: "Helvetica Neue", "Inter", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    @page { size: 18in 24in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #141414;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      position: relative;
+      width: var(--poster-w);
+      height: var(--poster-h);
+      background: var(--paper);
+      color: var(--ink-black);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Subtle warm press vignette + cotton paper surface */
+    .layer-1-paper {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 252, 245, 0.35) 0%, rgba(215, 206, 188, 0.25) 100%);
+    }
+
+    /* Layer 2A: Pure Geometric Acoustic Mass (Zero gradients/blurs — Müller-Brockmann clarity) */
+    .layer-2-geometry {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Layer 2B: Swiss Grid Typography */
+    .layer-2-grid {
+      position: absolute;
+      inset: var(--pad-y) var(--pad-x);
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto 1fr auto auto;
+      column-gap: 36px;
+    }
+
+    .top-bar {
+      grid-column: 1 / 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 36px;
+      border-top: 2.5px solid var(--ink-black);
+      padding-top: 18px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .top-bar .muted {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .sub-caption {
+      grid-column: 1 / 3;
+      align-self: start;
+      margin-top: 96px;
+      font-family: var(--font-sans);
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      max-width: 620px;
+    }
+
+    .hero-type {
+      grid-column: 1 / 5;
+      align-self: end;
+      margin-bottom: 58px;
+      margin-left: -10px;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: 266px;
+      line-height: 0.84;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-type .line-red {
+      display: block;
+      color: var(--ink-red);
+      mix-blend-mode: multiply;
+    }
+
+    .bottom-grid {
+      grid-column: 1 / 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 36px;
+      border-top: 2px solid var(--ink-black);
+      padding-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-black);
+    }
+
+    .bottom-grid strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    /* Layer 3: Tactile Ink Tooth & Litho Grain */
+    .layer-3-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Negative Mass Swiss Exhibition Poster">
+    <div class="layer-1-paper"></div>
+
+    <!-- Sharp Two-Ink Lithographic Geometry (Multiply Overprint) -->
+    <svg class="layer-2-geometry" viewBox="0 0 1800 2400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g style="mix-blend-mode: multiply;">
+        <!-- Large solid carbon anchor disc cropped boldly off right bleed -->
+        <circle cx="1460" cy="940" r="590" fill="#131312" />
+        <!-- Counter-carved paper resonance ring inside carbon mass -->
+        <circle cx="1460" cy="940" r="350" fill="none" stroke="#ebe4d5" stroke-width="58" />
+        <circle cx="1460" cy="940" r="145" fill="#ebe4d5" />
+
+        <!-- Vermilion overprint architectural wedge slicing cleanly along 30 deg grid axis -->
+        <polygon points="0,1265 1800,226 1800,458 0,1497" fill="#cf3322" opacity="0.94" />
+
+        <!-- Crisp 1.5px Swiss alignment axis rule -->
+        <line x1="112" y1="0" x2="112" y2="2400" stroke="#131312" stroke-opacity="0.14" stroke-width="1.5" />
+        <line x1="918" y1="116" x2="918" y2="2284" stroke="#131312" stroke-opacity="0.14" stroke-width="1.5" />
+      </g>
+    </svg>
+
+    <div class="layer-2-grid">
+      <header class="top-bar">
+        <div>
+          KUNSTHALLE BASEL<br />
+          <span class="muted">ARCHITEKTUR &amp; RAUM</span>
+        </div>
+        <div>
+          MONOGRAPH SERIES IV<br />
+          <span class="muted">TWO-PLATE LITHOGRAPH</span>
+        </div>
+        <div>
+          14.11 — 22.02<br />
+          <span class="muted">GALERIE NORD / SAAL 02</span>
+        </div>
+        <div style="text-align: right;">
+          47°33'N 07°35'E<br />
+          <span class="muted">EDITION 040 / 300</span>
+        </div>
+      </header>
+
+      <p class="sub-caption">
+        What remains carved out of concrete carries more weight than the wall itself.
+      </p>
+
+      <h1 class="hero-type">
+        NEGATIVE
+        <span class="line-red">MASS.</span>
+      </h1>
+
+      <footer class="bottom-grid">
+        <div>
+          <strong>EXHIBITION</strong>
+          ON SILENCE &amp; VOID<br />
+          CONCRETE FORM 1958–2026
+        </div>
+        <div>
+          <strong>CURATED BY</strong>
+          ATELIER LITHO PRESS<br />
+          ZÜRICH / BASEL
+        </div>
+        <div>
+          <strong>PRINT SPEC</strong>
+          300GSM MUNKEN LYNX<br />
+          100K + PANTONE 485C
+        </div>
+        <div style="text-align: right;">
+          <strong>ARCHIVE</strong>
+          CAT. NO. KL-0492<br />
+          NO DIGITAL REPRODUCTION
+        </div>
+      </footer>
+    </div>
+
+    <svg class="layer-3-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="litho-tooth">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#litho-tooth)" />
+    </svg>
+  </main>
+</body>
+</html>

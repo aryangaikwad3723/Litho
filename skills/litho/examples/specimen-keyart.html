@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIGHT IS THE INTRUDER — Key-Art Litho Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --poster-w: 1800px;
+      --poster-h: 2400px;
+      --ink-ivory: #ebe3d3;
+      --ink-muted: #b8b0a0;
+      --ink-amber: #d97343;
+      --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+      --font-meta: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    @page { size: 18in 24in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0e10;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      position: relative;
+      width: var(--poster-w);
+      height: var(--poster-h);
+      background: #0a0b0c;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* LAYER 1: 35mm Chiaroscuro Plate + Subtle Upper-Left Shadow Consolidation */
+    .plate-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+      filter: contrast(1.06) saturate(0.92);
+    }
+
+    .tonal-grade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(135deg, rgba(8, 9, 10, 0.56) 0%, rgba(8, 9, 10, 0) 48%),
+        linear-gradient(0deg, rgba(8, 9, 10, 0.78) 0%, rgba(8, 9, 10, 0) 16%);
+      pointer-events: none;
+    }
+
+    /* LAYER 2: Forensic-Aligned Typography Inside Quiet Brutalist Shadow Zones */
+    .type-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .kicker-top {
+      position: absolute;
+      left: 112px;
+      top: 108px;
+      font-family: var(--font-meta);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Anchored strictly inside the upper-left dark brutalist overhang with >=2.5% edge clearance */
+    .title-block {
+      position: absolute;
+      left: 104px;
+      top: 228px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 186px;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      color: var(--ink-ivory);
+      opacity: 0.94;
+    }
+
+    .title-block .italic-line {
+      display: block;
+      font-style: italic;
+    }
+
+    .title-block .dot {
+      color: var(--ink-amber);
+    }
+
+    /* Epigraph positioned on mid-left shadow wall cleanly above the 44 deg sunbeam */
+    .epigraph {
+      position: absolute;
+      left: 112px;
+      top: 1320px;
+      max-width: 470px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 46px;
+      line-height: 1.2;
+      color: var(--ink-ivory);
+      opacity: 0.88;
+      hanging-punctuation: first last;
+    }
+
+    /* Minimal Criterion-grade bottom credit strip over dark lower floor */
+    .credit-strip {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      bottom: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid rgba(235, 227, 211, 0.26);
+      padding-top: 20px;
+      font-family: var(--font-meta);
+      font-size: 17px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    /* LAYER 3: Tactile 35mm Grain */
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Light Is The Intruder Key-Art Poster">
+    <img class="plate-img" src="assets/plate-atrium.jpg" alt="Towering brutalist concrete atrium with diagonal sunbeam and lone silhouette" />
+    <div class="tonal-grade"></div>
+
+    <div class="type-layer">
+      <div class="kicker-top">35MM ARCHIVAL STUDY // NO. 07</div>
+
+      <h1 class="title-block">
+        LIGHT<br />
+        IS THE<br />
+        <span class="italic-line">INTRUDER<span class="dot">.</span></span>
+      </h1>
+
+      <p class="epigraph">
+        “Built for permanence.<br />
+        Compromised at noon.”
+      </p>
+
+      <footer class="credit-strip">
+        <span>MONOGRAPH ARCHIVE // SERIES I</span>
+        <span>KODAK TRI-X / TUNGSTEN PLATE</span>
+        <span>EDITION 007 / 150</span>
+      </footer>
+    </div>
+
+    <svg class="grain-layer" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="film-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#film-grain)" />
+    </svg>
+  </main>
+</body>
+</html>

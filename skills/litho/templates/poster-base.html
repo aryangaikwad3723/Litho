@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collector Poster Canvas — Litho</title>
+  <!-- Swap Google Fonts below to match Step 4 pairing (max 2 families); system fallbacks keep offline renders crisp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Aspect & Print Geometry (18x24 in = 3:4 at 100px/in preview scale) */
+      --poster-w: 1800px;
+      --poster-h: 2400px;
+      --bleed: 35px;        /* ~3mm bleed at 300 DPI equivalent */
+      --safe-x: 6%;
+      --safe-y: 5.5%;
+
+      /* 60 / 30 / 10 Ink Palette (Verify contrast via scripts/print_math.py) */
+      --ink-ground: #0e1012;     /* 60% dominant field */
+      --ink-secondary: #e7e1d5;  /* 30% structural / primary type */
+      --ink-accent: #c83e2b;     /* 10% focal strike */
+      --ink-meta: #b7b1a6;       /* >=7:1 legibility micro-type */
+
+      /* Typography Scale (% of poster height -> >=8:1 Display-to-Metadata ratio) */
+      --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-meta: "IBM Plex Mono", "SF Mono", "Cascadia Mono", Consolas, monospace;
+      --size-display: calc(var(--poster-h) * 0.115);
+      --size-subhead: calc(var(--poster-h) * 0.022);
+      --size-meta: calc(var(--poster-h) * 0.010);
+    }
+
+    @page {
+      size: 18in 24in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1a1a1a;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font-synthesis-weight: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      position: relative;
+      width: var(--poster-w);
+      height: var(--poster-h);
+      background: var(--ink-ground);
+      color: var(--ink-secondary);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* ============================================================
+       LAYER 1: Base Image, Canvas Surgery & Color Grade
+       ============================================================ */
+    .layer-1-base {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .layer-1-base img,
+    .layer-1-base .plate-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Directional tonal grade / negative-space shadow crush */
+    .layer-1-grade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 16, 18, 0.72) 0%, rgba(14, 16, 18, 0) 38%),
+        linear-gradient(0deg, rgba(14, 16, 18, 0.85) 0%, rgba(14, 16, 18, 0) 32%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       LAYER 2: Bespoke Typography, Depth Masks & Vector System
+       ============================================================ */
+    .layer-2-behind,
+    .layer-2-front {
+      position: absolute;
+      inset: var(--safe-y) var(--safe-x);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+    }
+
+    .layer-2-behind {
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Insert cutout / foreground subject PNG or SVG silhouette here for Z-interleaving */
+    .layer-2-subject-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .layer-2-front {
+      z-index: 4;
+    }
+
+    .display-title {
+      grid-column: 1 / 13;
+      grid-row: 2 / 5;
+      font-family: var(--font-display);
+      font-size: var(--size-display);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      hanging-punctuation: first last;
+    }
+
+    /* Optical overhang for round/pointed initial glyphs */
+    .optical-overhang {
+      margin-left: -0.04em;
+    }
+
+    .subhead-epigraph {
+      grid-column: 1 / 7;
+      grid-row: 10 / 11;
+      align-self: end;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--size-subhead);
+      line-height: 1.25;
+      color: var(--ink-secondary);
+    }
+
+    .meta-strip {
+      grid-column: 1 / 13;
+      grid-row: 12 / 13;
+      align-self: end;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid rgba(231, 225, 213, 0.25);
+      padding-top: 18px;
+      font-family: var(--font-meta);
+      font-size: var(--size-meta);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-meta);
+    }
+
+    .accent-mark {
+      color: var(--ink-accent);
+    }
+
+    /* ============================================================
+       LAYER 3: Ink Traps, Textures & Print Finish
+       ============================================================ */
+    .layer-3-light {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(125deg, rgba(255, 240, 220, 0.08) 0%, rgba(0, 0, 0, 0) 48%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .layer-3-halftone {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .layer-3-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      opacity: 0.18;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    /* Optional Pre-Press Crop & Registration Marks (add class "show-marks" to .poster) */
+    .press-marks {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .poster.show-marks .press-marks {
+      display: block;
+    }
+
+    @media print {
+      body { background: none; }
+      .poster { width: 100vw; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Add class "show-marks" to .poster for press trim/registration overlay -->
+  <main class="poster" aria-label="Collector Poster">
+    <!-- LAYER 1: Base Image, Canvas Surgery & Color Grade -->
+    <div class="layer-1-base">
+      <div class="plate-bg"></div>
+      <div class="layer-1-grade"></div>
+    </div>
+
+    <!-- LAYER 2A: Behind-Subject Type Plane (for Z-interleaving) -->
+    <div class="layer-2-behind">
+      <!-- Place letters or geometric spines intended to sit behind subject mask -->
+    </div>
+
+    <!-- LAYER 2B: Subject Cutout / Depth Mask -->
+    <div class="layer-2-subject-mask">
+      <!-- Place transparent PNG cutout or SVG silhouette mask here -->
+    </div>
+
+    <!-- LAYER 2C: Foreground Typography, Custom Glyph Surgery & Metadata -->
+    <div class="layer-2-front">
+      <h1 class="display-title optical-overhang">
+        TITLE<span class="accent-mark">.</span>
+      </h1>
+
+      <p class="subhead-epigraph">
+        Subhead epigraph anchored cleanly away from focal silhouette.
+      </p>
+
+      <footer class="meta-strip">
+        <span>EDITION 01 / 250 [PLACEHOLDER]</span>
+        <span>ARCHIVE REF. 35.6762° N</span>
+        <span>COLLECTOR MONOGRAPH</span>
+      </footer>
+    </div>
+
+    <!-- LAYER 3: Ink Physics, Halftone Screen, Monochrome Paper Grain & Press Marks -->
+    <div class="layer-3-light"></div>
+    <svg class="layer-3-halftone" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="halftone-dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(22.5)">
+          <circle cx="3" cy="3" r="1.4" fill="#000000" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#halftone-dots)" />
+    </svg>
+    <svg class="layer-3-grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="monochrome-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#monochrome-grain)" />
+    </svg>
+
+    <svg class="press-marks" viewBox="0 0 1800 2400" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#b7b1a6" stroke-width="1.5" fill="none" opacity="0.75">
+        <!-- Trim Corners at 35px bleed inset -->
+        <path d="M0 35 H25 M35 0 V25" />
+        <path d="M1800 35 H1775 M1765 0 V25" />
+        <path d="M0 2365 H25 M35 2400 V2375" />
+        <path d="M1800 2365 H1775 M1765 2400 V2375" />
+        <!-- Top & Bottom Center Registration Targets -->
+        <circle cx="900" cy="18" r="7" />
+        <path d="M888 18 H912 M900 6 V30" />
+        <circle cx="900" cy="2382" r="7" />
+        <path d="M888 2382 H912 M900 2370 V2394" />
+      </g>
+    </svg>
+  </main>
+</body>
+</html>
